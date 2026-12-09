@@ -40,7 +40,6 @@ async fn test_rust() -> Result<String, Box<dyn std::error::Error>> {
     Ok(subprocess::run_combined(&mut command).await?)
 }
 
-
 async fn compile_uefi_rust() -> Result<String, Box<dyn std::error::Error>> {
     let mut command = Command::new("cargo");
     command.arg("build");
@@ -54,6 +53,12 @@ async fn compile_java() -> Result<String, Box<dyn std::error::Error>> {
     command.arg("clean");
     command.arg("install");
     Ok(subprocess::run(&mut command).await?)
+}
+
+async fn test_java() -> Result<String, Box<dyn std::error::Error>> {
+    let mut command = Command::new("mvn");
+    command.arg("test");
+    Ok(subprocess::run_combined(&mut command).await?)
 }
 
 async fn compile_dotnet() -> Result<String, Box<dyn std::error::Error>> {
@@ -76,6 +81,7 @@ tool!(TestTool, TestToolParams, "Runs tests.", execute(args) {
     // the tool! macro wraps into a ToolOutput
     match args.language {
         Language::Rust => test_rust().await,
+        Language::Java => test_java().await,
         _ => Err("Unsupported language".into())
     }
 });
