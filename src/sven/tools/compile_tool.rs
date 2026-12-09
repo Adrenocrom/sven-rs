@@ -52,7 +52,7 @@ async fn compile_java() -> Result<String, Box<dyn std::error::Error>> {
     let mut command = Command::new("mvn");
     command.arg("clean");
     command.arg("install");
-    Ok(subprocess::run(&mut command).await?)
+    Ok(subprocess::run_combined(&mut command).await?)
 }
 
 async fn test_java() -> Result<String, Box<dyn std::error::Error>> {
