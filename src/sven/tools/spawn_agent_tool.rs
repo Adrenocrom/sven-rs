@@ -188,7 +188,8 @@ impl Tool for SpawnAgentTool {
          (it gets every tool except these); a whitelist overrides a \
          blacklist. Use it to delegate self-contained subtasks whose \
          back-and-forth would bloat this context; the sub-agent's work is \
-         streamed to the terminal while it runs."
+         streamed to the terminal while it runs. \
+         If you give an sub-agent access to the ReplaceFileTool, ensure SearchAndReplace is also available."
             .to_string()
     }
 
